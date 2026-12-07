@@ -1,0 +1,3 @@
+game_id,original_event_id,action_id,period_id,time_seconds,team_id,player_id,start_x,start_y,end_x,end_y,bodypart_id,type_id,type_name,result_name,foo
+1,e1-0,0,1,1.5,10,101,52.5,34,60.25,30.1,0,0,pass,success,7
+1,,1,1,3.2,10,102,60.25,30.1,62,28,0,21,dribble,success,7
