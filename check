@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+for f in clean problems bad_columns; do
+  python3 -B -m spadl_actions_check samples/$f.csv >/dev/null 2>&1
+  code=$?
+  case $f in
+    clean) exp=0 ;;
+    *) exp=1 ;;
+  esac
+  [ "$code" -eq "$exp" ] || { echo "expected exit $exp for samples/$f.csv, got $code"; fail=1; }
+done
+python3 -B -m spadl_actions_check samples/missing.csv >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for a missing file"; fail=1; }
+python3 -B -m spadl_actions_check --bogus >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for --bogus"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
